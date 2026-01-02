@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Candidate</title>
+</head>
+<style>
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 230px;
+    background: #2287c0;
+    color: #fff;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.sidebar-top {
+    padding: 0 26px;
+}
+
+.sidebar-logo {
+    margin-bottom: 30px;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links li a {
+    display: block;
+    padding: 14px 0;
+    color: #fff;
+    text-decoration: none;
+    text-transform: lowercase;
+    font-size: 20px;
+}
+
+.nav-links li.active {
+    background: rgba(255, 255, 255, 0.3);
+    padding-left: 26px;
+    margin-left: -26px;
+}
+
+.sidebar-bottom {
+    padding: 20px 26px;
+}
+
+/* admin right side */
+.admin-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-topbar {
+    height: 60px;
+    border-bottom: 2px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 40px;
+}
+/*form*/
+    .form-page {
+    padding: 40px 60px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.form-card {
+
+    background: #678ee3;
+    color: #000;
+    width: 450px;
+    padding: 32px 40px 24px;
+    border-radius: 14px;
+}
+
+.form-card h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: #000;
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #475da4;
+    background: #fff;
+    color: #000;
+}
+
+.form-textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.btn-add {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 22px;
+    border: none;
+    background: #ffd977;
+    font-weight: 600;
+    cursor: pointer;
+}
+</style>
+<body>
+
+<div class="admin-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <div class="logo-box sidebar-logo">
+                <div class="logo-icon">🎓</div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="file://C:/laragon/www/electionsystem/admin-dashboard.html">dashboard</a></li>
+                <li><a href="">student</a></li>
+                <li class="active"><a href="file:///C:/laragon/www/electionsystem/admin-add-candidates.html">candidates</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-bottom">
+            <button class="btn-logout" style="width:100%;">LOGOUT</button>
+        </div>
+    </aside>
+
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <span>welcome, haha!</span>
+        </header>
+
+        <section class="form-page">
+            <div class="form-card">
+                <h2>CANDIDATE INFORMATION</h2>
+
+                <div class="form-group">
+                    <label for="name">Candidate Full Name</label>
+                    <input id="name" class="form-input" type="text">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+                    <input id="studentId" class="form-input" type="text">
+                </div>
+
+                <div class="form-group">
+                    <label for="manifesto">Candidate Manifesto</label>
+                    <textarea id="manifesto" class="form-textarea"></textarea>
+                </div>
+            
+                <button class="btn-add">Add candidate</button>
+            </div>
+        </section>
+    </div>
+</div>
+
+</body>
+</html>

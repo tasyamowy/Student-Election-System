@@ -1,0 +1,250 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Election Admin Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --danger: #e63946;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+         
+        .sidebar {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            min-height: 100vh;
+            width: 250px;
+            position: fixed;
+            left: 0;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .sidebar .logo {
+            padding: 20px 15px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .sidebar .nav-link {
+            padding: 12px 20px;
+            color: rgba(255,255,255,0.85);
+            font-weight: 500;
+            border-radius: 8px;
+            margin: 5px 10px;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+        }
+        .logout-btn {
+            background: #0a1b5b;
+            padding: 10px 25px;
+            display: inline-block;
+            border-radius: 20px;
+            margin-top: 50px;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Top bar */
+        .header {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        /* Center form box */
+        .update-box {
+            margin-left: 230px;
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .update-container {
+    background: #002d26;
+    width: 700px;       /* increased from 420px */
+    padding: 40px;      /* slightly bigger padding */
+    border-radius: 18px;
+    border: 3px solid #d9d9d9;
+    text-align: left;
+    color: #f9e6a5;
+}
+
+
+        .update-container h2 {
+            text-transform: uppercase;
+            font-size: 22px;
+            color: #f9e6a5;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 15px;
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #063d33;
+            color: white;
+            outline: none;
+        }
+
+        textarea {
+            height: 80px;
+        }
+
+        .update-btn {
+            width: 100%;
+            background: #ffe49d;
+            border: none;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 25px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+ .main-content {
+            margin-left: 250px;
+            padding: 25px;
+        }
+        .update-btn:hover {
+            background: #f8d77c;
+        }
+
+        .small-text {
+            font-size: 11px;
+            margin-top: 10px;
+            text-align: center;
+            color: white;
+        }
+
+        img.preview-img {
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .menu a {
+    display: block;
+    padding: 12px 20px;
+    margin: 8px 10px;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+.menu a:hover,
+.menu a.active {
+    background-color: rgba(255,255,255,0.2);
+    color: white;
+}
+.preview-img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+}
+
+    </style>
+<head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+        <i class="bi bi-award"></i> Student Election
+    </div>
+
+    <!-- CLEAN SIDEBAR (no dots) -->
+    <div class="menu">
+        <a class="nav-link" href="admin-dashboard">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+
+        <a class="nav-link" href="studentList">
+            <i class="bi bi-people"></i> Student
+        </a>
+
+        <a class="nav-link active" href="candidateList">
+            <i class="bi bi-person-check"></i> Candidates
+        </a>
+    </div>
+</div>
+
+
+<div class="main-content">
+
+<!-- TOP BAR -->
+<div class="header d-flex justify-content-between align-items-center">
+    <h2>Edit Candidate</h2>
+
+    <!-- RIGHT SIDE: replaced with "Welcome, Hana" -->
+    <div class="user-info d-flex align-items-center">
+        <img src="image/admin.jpg" width="40" height="40" class="rounded-circle me-2" />
+        <strong>Welcome, Hana</strong>
+    </div>
+</div>
+
+
+<!-- Centered Update Box -->
+<div class="update-box">
+    <div class="update-container">
+
+        <h2>Update Candidate Details</h2>
+
+        <form action="UpdateCandidateServlet" method="post" enctype="multipart/form-data">
+
+            <input type="hidden" name="candidateId" value="<%= c.getId() %>">
+
+            <label>Name</label>
+            <input type="text" name="name" value="Nur Qamarian" required>
+
+            <label>Student Id</label>
+            <input type="text" name="matrixNo" value="2052487596" required>
+
+            <label>Manifesto</label>
+            <textarea name="manifesto" required>Improve campus facilities and student welfare through budget allocation.</textarea>
+           
+            <label>Current Picture</label><br>
+            <img src="image/qama.jpg" class="preview-img">
+
+            <label>Change Picture (optional)</label>
+            <input type="file" name="image">
+
+            <button type="submit" class="update-btn">Update</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

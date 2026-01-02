@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Student Admin Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --danger: #e63946;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --muted: #6c757d;
+            --card: #ffffff;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            min-height: 100vh;
+            position: fixed;
+            width: 250px;
+            z-index: 100;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar .logo {
+            padding: 20px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+        }
+        
+        .sidebar .logo h4 {
+            color: white;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar .logo i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.85);
+            padding: 12px 20px;
+            margin: 5px 10px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar .nav-link:hover, 
+        .sidebar .nav-link.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+        
+        .sidebar .nav-link i {
+            margin-right: 12px;
+            width: 24px;
+            text-align: center;
+        }
+        
+        /* Logout Button in Sidebar */
+        .sidebar-logout {
+            margin-top: auto;
+            padding: 15px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .logout-btn {
+            background: rgba(230, 57, 70, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(230, 57, 70, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .logout-btn i {
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: var(--dark);
+            font-weight: 700;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+            border: 2px solid var(--primary);
+        }
+        
+        /* Add Candidate Button */
+        .add-student-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+        
+        .add-student-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .add-student-btn i {
+            margin-right: 8px;
+        }
+        
+        /* Table container with button */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .table-header h2 {
+            font-size: 1.25rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        /* Table Styles - Added from your CSS */
+        .table-responsive{ overflow:auto; }
+        .student-table{
+          width:100%;
+          border-collapse:collapse;
+          min-width: 900px;
+        }
+        .student-table thead th{
+          text-align:left;
+          padding:18px 18px;
+          background: linear-gradient(180deg, #ffffff, #fbfbfc);
+          border-bottom: 2px solid #e7e8ec;
+          font-weight:700;
+          color:#0f172a;
+        }
+        .student-table tbody td{
+          padding:22px 18px;
+          border-bottom: 1px solid #eee;
+          vertical-align:middle;
+          font-weight:500;
+          color:#111827;
+        }
+        .student-table tbody tr:nth-child(odd) td{
+          background: linear-gradient(180deg, rgba(245,246,250,0.6), transparent);
+        }
+        .actions-col{ width:120px; text-align:right; }
+
+        /* buttons */
+        .icon-btn{
+          background: transparent;
+          border: 1px solid transparent;
+          padding:8px;
+          border-radius:10px;
+          cursor:pointer;
+          margin-left:8px;
+        }
+        .icon-btn:hover{ background: rgba(15,23,42,0.04); transform: translateY(-1px); }
+        .icon-btn.danger{ color: var(--danger); }
+
+        /* small badge for vote count */
+        .badge{
+          display:inline-block;
+          padding:6px 10px;
+          background: linear-gradient(90deg,#eef6ff,#e7f2fb);
+          color: #0f4a72;
+          font-weight:700;
+          border-radius:999px;
+        }
+
+        
+        /* Responsive: make table rows stack on narrow screens */
+        @media (max-width: 880px){
+          .sidebar{ position:fixed; left:-320px; top:0; height:100vh; z-index:40; width:280px; transition: left .25s ease; }
+          .sidebar.open{ left:0; }
+          .menu-toggle{ display:inline-block; }
+          .content{ padding:18px; }
+          .student-table{ min-width: 0; border: none; }
+          .student-table thead{ display:none; }
+          .student-table tbody td{
+            display:block;
+            width:100%;
+            border: none;
+            padding:12px 0;
+            background: transparent;
+          }
+          .student-table tbody tr{
+            margin-bottom: 12px;
+            background: var(--card);
+            padding:12px;
+            border-radius:10px;
+            box-shadow: var(--shadow);
+          }
+          .actions-col{ text-align:right; padding-top:8px; }
+          .card{ padding:12px; }
+          .table-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+          }
+        }
+        
+        @media (max-width: 991px) {
+            .sidebar {
+                width: 70px;
+            }
+            .sidebar .logo span, 
+            .sidebar .nav-link span {
+                display: none;
+            }
+            .sidebar .nav-link i,
+            .sidebar .logout-btn i {
+                margin-right: 0;
+                font-size: 1.3rem;
+                justify-content: center;
+                width: 24px;
+                text-align: center;
+            }
+            .main-content {
+                margin-left: 70px;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .user-info {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo">
+            <h4><i class="bi bi-award"></i> <span>Student Election</span></h4>
+        </div>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link" href="#"><i class="bi bi-speedometer2"></i> <span>Dashboard</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="#"><i class="bi bi-people"></i> <span>Student</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#"><i class="bi bi-person-check"></i> <span>Candidates</span></a>
+            </li>
+        </ul>
+
+        <!-- Logout Button at Bottom of Sidebar -->
+        <div class="sidebar-logout">
+            <button class="logout-btn" id="logoutBtn">
+                <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content - Candidates Table with Add Button -->
+    <div class="main-content">
+        <div class="header d-flex justify-content-between align-items-center">
+            <h1>Student</h1>
+            <div class="d-flex align-items-center">
+                <div class="user-info">
+                    <img src="image/admin.png" alt="Admin">
+                    <span>Admin Hana</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Container with Add Button -->
+        <div class="table-container">
+            <div class="table-header">
+                <h2>Student List</h2>
+                <button class="add-student-btn" id="addStudentBtn">
+                    <i class="bi bi-plus"></i> Add Student
+                </button>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="student-table" role="table" aria-label="Student list">
+                    <thead>
+                        <tr>
+                            <th>Student name</th>
+                            <th>Matrix no</th>
+                            <th>Course</th>
+                            <th class="actions-col" aria-hidden="true">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <td data-label="Student name">Muhammad Qayyum bin Abdul Razak</td>
+                        <td data-label="Matrix no">2025796321</td>
+                        <td data-label="Couse">CS230</td>
+                        <td class="actions-col">
+                            <button class="icon-btn danger" title="Delete student" aria-label="Delete">
+                                <!-- trash -->
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path d="M3 6h18M8 6v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6M10 6V4h4v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                </svg>
+                            </button>
+                            <button class="icon-btn" title="Edit student" aria-label="Edit">
+                                <!-- edit/pencil -->
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path d="M3 21l3-1 11-11 1-3-3 1L4 20zM14 6l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td data-label="Student name">Raisya Mahira binti Hasif</td>
+                        <td data-label="Matrix no">2024875263</td>
+                        <td data-label="Course">CS264</td>
+                        <td class="actions-col">
+                            <button class="icon-btn danger" title="Delete student" aria-label="Delete">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path d="M3 6h18M8 6v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6M10 6V4h4v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                </svg>
+                            </button>
+                            <button class="icon-btn" title="Edit student" aria-label="Edit">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path d="M3 21l3-1 11-11 1-3-3 1L4 20zM14 6l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td data-label="Student name">Lee Zhang Wei</td>
+                        <td data-label="Matrix no">2023941257</td>
+                        <td data-label="Course"> CS270</td>
+                        <td class="actions-col">
+                            <button class="icon-btn danger" title="Delete student" aria-label="Delete">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path d="M3 6h18M8 6v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6M10 6V4h4v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                </svg>
+                            </button>
+                            <button class="icon-btn" title="Edit student" aria-label="Edit">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path d="M3 21l3-1 11-11 1-3-3 1L4 20zM14 6l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td data-label="Student name">Aisyah Bella binti Khairuddin</td>
+                        <td data-label="Matrix no">2022758964</td>
+                        <td data-label="Course">CS270</td>
+                        <td class="actions-col">
+                            <button class="icon-btn danger" title="Delete student" aria-label="Delete">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path d="M3 6h18M8 6v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6M10 6V4h4v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                </svg>
+                            </button>
+                            <button class="icon-btn" title="Edit student" aria-label="Edit">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path d="M3 21l3-1 11-11 1-3-3 1L4 20zM14 6l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td data-label="Candidate name">Nik Qistina binti Nik Irshad</td>
+                        <td data-label="Matrix no">2022125698</td>
+                        <td data-label="Course">CS230</td>
+                        <td class="actions-col">
+                            <button class="icon-btn danger" title="Delete student" aria-label="Delete">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path d="M3 6h18M8 6v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6M10 6V4h4v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                </svg>
+                            </button>
+                            <button class="icon-btn" title="Edit student" aria-label="Edit">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path d="M3 21l3-1 11-11 1-3-3 1L4 20zM14 6l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Navigation active state
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        //Add Candidate button function alert
+        document.getElementById('addStudentBtn').addEventListener('click', function() {
+
+        if (confirm("Do you want to go to the Add Student page?")) {
+            window.location.href = "admin-add-student.html";
+        } else {
+          
+        }
+
+        });
+
+        // Delete button functionality
+        document.querySelectorAll('.icon-btn.danger').forEach(button => {
+            button.addEventListener('click', function() {
+                if (confirm('Are you sure you want to delete this student?')) {
+                    const row = this.closest('tr');
+                    row.style.opacity = '0.5';
+                    setTimeout(() => {
+                        row.remove();
+                        // In a real app, you would send a delete request to the server here
+                    }, 300);
+                }
+            });
+        });
+
+        // Logout button functionality
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to logout?')) {
+                // In a real application, this would redirect to logout endpoint
+                alert('Logging out...');
+                // window.location.href = '/logout';
+            }
+        });
+    </script>
+</body>
+</html>
+
